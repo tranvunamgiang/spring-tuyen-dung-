@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: html(content=~{::content})}">
+<head>
+    <title>Danh sách Công ty</title>
+</head>
+<body>
+<div th:fragment="content">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1>Danh sách Công ty</h1>
+        <a th:href="@{/companies/add}" class="btn btn-primary"><i class="bi bi-plus-lg"></i> Thêm Công ty</a>
+    </div>
+
+    <div th:if="${successMessage}" class="alert alert-success" role="alert" th:text="${successMessage}"></div>
+    <div th:if="${errorMessage}" class="alert alert-danger" role="alert" th:text="${errorMessage}"></div>
+
+    <div th:if="${companies.isEmpty()}" class="alert alert-info" role="alert">
+        Chưa có công ty nào được tạo.
+    </div>
+
+    <table class="table table-striped table-bordered" th:unless="${companies.isEmpty()}">
+        <thead class="table-dark">
+        <tr>
+            <th scope="col">#</th>
+            <th scope="col">Tên Công ty</th>
+            <th scope="col">Địa chỉ</th>
+            <th scope="col">Email</th>
+            <th scope="col">Website</th>
+            <th scope="col" style="width: 15%;">Hành động</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="company, iterStat : ${companies}">
+            <th scope="row" th:text="${iterStat.count}">1</th>
+            <td th:text="${company.name}"></td>
+            <td th:text="${company.address}"></td>
+            <td th:text="${company.email}"></td>
+            <td>
+                <a th:if="${company.website}" th:href="${company.website}" target="_blank" th:text="${company.website}"></a>
+            </td>
+            <td>
+                <a th:href="@{/companies/edit/{id}(id=${company.id})}" class="btn btn-sm btn-warning">
+                    <i class="bi bi-pencil-square"></i> Sửa
+                </a>
+                <a th:href="@{/companies/delete/{id}(id=${company.id})}"
+                   class="btn btn-sm btn-danger"
+                   onclick="return confirm('Bạn có chắc chắn muốn xóa công ty này?');">
+                    <i class="bi bi-trash"></i> Xóa
+                </a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

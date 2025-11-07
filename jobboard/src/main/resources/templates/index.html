@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: html(content=~{::content})}">
+<head>
+    <title>Trang chủ</title>
+</head>
+<body>
+<div th:fragment="content">
+    <div class="p-5 mb-4 bg-light rounded-3">
+        <div class="container-fluid py-5">
+            <h1 class="display-5 fw-bold">Chào mừng đến với trang Quản lý Tuyển dụng</h1>
+            <p class="col-md-8 fs-4">
+                Sử dụng thanh điều hướng bên trên để bắt đầu quản lý các công ty và các tin tuyển dụng.
+            </p>
+        </div>
+    </div>
+</div>
+</body>
+</html>

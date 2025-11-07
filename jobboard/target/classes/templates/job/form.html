@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: html(content=~{::content})}">
+<head>
+    <title>[[${pageTitle}]]</title>
+</head>
+<body>
+<div th:fragment="content">
+    <h1 th:text="${pageTitle}">Đăng/Sửa tin tuyển dụng</h1>
+
+    <form th:action="@{/jobs/save}" th:object="${jobPosting}" method="post" class="needs-validation" novalidate>
+
+        <input type="hidden" th:field="*{id}" />
+
+        <div class="mb-3">
+            <label for="company" class="form-label">Công ty:</label>
+            <select th:field="*{company}" id="company" class="form-select"
+                    th:classappend="${#fields.hasErrors('company')} ? 'is-invalid' : ''">
+                <option value="">-- Chọn công ty --</option>
+                <option th:each="comp : ${companies}"
+                        th:value="${comp.id}"
+                        th:text="${comp.name}"></option>
+            </select>
+            <div th:if="${#fields.hasErrors('company')}" th:errors="*{company}" class="invalid-feedback"></div>
+        </div>
+
+        <div class="mb-3">
+            <label for="title" class="form-label">Tiêu đề:</label>
+            <input type="text" th:field="*{title}" class="form-control" id="title"
+                   th:classappend="${#fields.hasErrors('title')} ? 'is-invalid' : ''" />
+            <div th:if="${#fields.hasErrors('title')}" th:errors="*{title}" class="invalid-feedback"></div>
+        </div>
+
+        <div class="mb-3">
+            <label for="description" class="form-label">Mô tả:</label>
+            <textarea th:field="*{description}" class="form-control" id="description" rows="5"
+                      th:classappend="${#fields.hasErrors('description')} ? 'is-invalid' : ''"></textarea>
+            <div th:if="${#fields.hasErrors('description')}" th:errors="*{description}" class="invalid-feedback"></div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label for="location" class="form-label">Địa điểm:</label>
+                <input type="text" th:field="*{location}" class="form-control" id="location"
+                       th:classappend="${#fields.hasErrors('location')} ? 'is-invalid' : ''" />
+                <div th:if="${#fields.hasErrors('location')}" th:errors="*{location}" class="invalid-feedback"></div>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label for="salary" class="form-label">Mức lương (Không bắt buộc):</label>
+                <input type="text" th:field="*{salary}" class="form-control" id="salary" />
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label for="jobType" class="form-label">Loại công việc:</label>
+            <select th:field="*{jobType}" id="jobType" class="form-select"
+                    th:classappend="${#fields.hasErrors('jobType')} ? 'is-invalid' : ''">
+                <option value="">-- Chọn loại công việc --</option>
+                <option th:each="type : ${jobTypes}"
+                        th:value="${type}"
+                        th:text="${type.displayName}"></option>
+            </select>
+            <div th:if="${#fields.hasErrors('jobType')}" th:errors="*{jobType}" class="invalid-feedback"></div>
+        </div>
+
+        <button type="submit" class="btn btn-success">Lưu tin tuyển dụng</button>
+        <a th:href="@{/jobs}" class="btn btn-secondary">Hủy</a>
+    </form>
+</div>
+</body>
+</html>

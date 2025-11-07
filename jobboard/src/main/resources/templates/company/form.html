@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: html(content=~{::content})}">
+<head>
+    <title>[[${pageTitle}]]</title>
+</head>
+<body>
+<div th:fragment="content">
+    <h1 th:text="${pageTitle}">Thêm/Sửa Công ty</h1>
+
+    <form th:action="@{/companies/save}" th:object="${company}" method="post" class="needs-validation" novalidate>
+
+        <input type="hidden" th:field="*{id}" />
+
+        <div class="mb-3">
+            <label for="name" class="form-label">Tên Công ty:</label>
+            <input type="text" th:field="*{name}" class="form-control" id="name"
+                   th:classappend="${#fields.hasErrors('name')} ? 'is-invalid' : ''" />
+            <div th:if="${#fields.hasErrors('name')}" th:errors="*{name}" class="invalid-feedback"></div>
+        </div>
+
+        <div class="mb-3">
+            <label for="address" class="form-label">Địa chỉ:</label>
+            <input type="text" th:field="*{address}" class="form-control" id="address"
+                   th:classappend="${#fields.hasErrors('address')} ? 'is-invalid' : ''" />
+            <div th:if="${#fields.hasErrors('address')}" th:errors="*{address}" class="invalid-feedback"></div>
+        </div>
+
+        <div class="mb-3">
+            <label for="email" class="form-label">Email:</label>
+            <input type="email" th:field="*{email}" class="form-control" id="email"
+                   th:classappend="${#fields.hasErrors('email')} ? 'is-invalid' : ''" />
+            <div th:if="${#fields.hasErrors('email')}" th:errors="*{email}" class="invalid-feedback"></div>
+        </div>
+
+        <div class="mb-3">
+            <label for="website" class="form-label">Website (Không bắt buộc):</label>
+            <input type="text" th:field="*{website}" class="form-control" id="website"
+                   th:classappend="${#fields.hasErrors('website')} ? 'is-invalid' : ''" />
+            <div th:if="${#fields.hasErrors('website')}" th:errors="*{website}" class="invalid-feedback"></div>
+        </div>
+
+        <button type="submit" class="btn btn-success">Lưu Công ty</button>
+        <a th:href="@{/companies}" class="btn btn-secondary">Hủy</a>
+    </form>
+</div>
+</body>
+</html>
